@@ -16,7 +16,7 @@
     "check": "node scripts/check.js"
   },
   "author": "AgalarDevelopment",
-  "license": "ISC",
+  "license": "GPL-3.0-only",
   "engines": {
     "node": ">=22.12.0"
   }

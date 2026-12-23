@@ -115,4 +115,6 @@ npm run check    # syntax only
 
 A few promises the tests hold it to: text from chat is never treated as markup or terminal codes, other websites cannot use the local console, status checks cannot be pointed at your home network and only happen when you ask, and the chat logs it reads are not stored. Only messages that mention a server are kept.
 
-The bundled fonts, Jersey 15 and Hanken Grotesk, are under the [Open Font License](src/web/public/fonts/OFL.txt).
+## License
+
+[GNU General Public License v3.0](LICENSE). The bundled fonts, Jersey 15 and Hanken Grotesk, are under the [Open Font License](src/web/public/fonts/OFL.txt).

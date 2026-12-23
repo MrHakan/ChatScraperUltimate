@@ -1,21 +1,17 @@
-# Runtime files
-logs/
-*.log
-npm-debug.log*
-cache/
+# Found servers, reading positions and exports
 data/
-coverage/
+
+# Your settings and credentials
+config/
+
+# Left over from version 2
+cache/
+logs/
+
+node_modules/
+*.log
 *.tmp
 
-# Dependencies
-node_modules/
-
-# Credentials
-.env
-.env.local
-config/*.env
-
-# Editor / OS files
 .DS_Store
 .vscode/
 .idea/

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChatScraperUltimate</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/jersey-15-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<header class="top">
+  <h1>ChatScraperUltimate</h1>
+  <p id="demo" class="demo" hidden>Demo with invented streams</p>
+  <p id="offline" class="offline" role="alert" hidden>The app is not answering. Reconnecting…</p>
+  <button id="open-settings" type="button">Settings</button>
+</header>
+
+<section class="listening" aria-label="Listening">
+  <div class="source" data-source="twitch"></div>
+  <div class="source" data-source="kick"></div>
+  <div class="waterfall">
+    <canvas id="waterfall" role="img" aria-label="Chat activity over the last minute and a half. Each column is a channel, Twitch on the left and Kick on the right. Brighter blocks had more messages. Found servers are labelled and also appear in the list below."></canvas>
+    <div id="tags"></div>
+    <p id="tuned" class="tuned" hidden></p>
+  </div>
+</section>
+
+<main id="main" class="workspace">
+  <section class="browse">
+    <div class="tabs" role="tablist" aria-label="What to show">
+      <button role="tab" id="tab-servers" aria-controls="view-servers" aria-selected="true" type="button">Servers <span id="count-servers"></span></button>
+      <button role="tab" id="tab-mentions" aria-controls="view-mentions" aria-selected="false" tabindex="-1" type="button">Mentions <span id="count-mentions"></span></button>
+      <button role="tab" id="tab-log" aria-controls="view-log" aria-selected="false" tabindex="-1" type="button">Log</button>
+    </div>
+
+    <div id="view-servers" role="tabpanel" aria-labelledby="tab-servers">
+      <form id="filters" class="filters" role="search">
+        <input id="search" type="search" name="search" placeholder="Search addresses, channels, messages" aria-label="Search servers" autocomplete="off" spellcheck="false">
+        <label>Source <select name="source"><option value="all">All</option><option value="twitch">Twitch</option><option value="kick">Kick</option></select></label>
+        <label>Show <select name="status"><option value="active">Active</option><option value="unread">New</option><option value="favorites">Favorites</option><option value="archived">Archived</option></select></label>
+        <label>Sort <select name="sort"></select></label>
+      </form>
+      <p id="empty" class="empty" hidden></p>
+      <ul id="servers" class="servers"></ul>
+      <p class="after-list"><button id="show-all" type="button" hidden></button><span id="exports">Save this list as <a id="export-csv" download>CSV</a> or <a id="export-json" download>JSON</a></span></p>
+    </div>
+
+    <div id="view-mentions" role="tabpanel" aria-labelledby="tab-mentions" hidden>
+      <p class="hint">Messages that contain one of your keywords but no address.</p>
+      <ul id="mentions" class="feed"></ul>
+    </div>
+
+    <div id="view-log" role="tabpanel" aria-labelledby="tab-log" hidden>
+      <ul id="log" class="feed"></ul>
+    </div>
+  </section>
+
+  <section id="detail" class="detail" aria-label="Selected server" tabindex="-1"></section>
+</main>
+
+<dialog id="settings" aria-labelledby="settings-title">
+  <form id="settings-form" method="dialog"></form>
+</dialog>
+
+<p id="notice" class="notice" role="status"></p>
+</body>
+</html>

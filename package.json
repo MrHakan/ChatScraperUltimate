@@ -1,24 +1,22 @@
 {
   "name": "chatscraperultimate",
-  "version": "2.0.0",
-  "description": "Twitch and Kick discovery terminal with a persistent Minecraft server inbox.",
+  "version": "3.0.0",
+  "description": "Listens to small Twitch and Kick Minecraft streams and collects the server addresses people mention.",
+  "type": "module",
   "main": "index.js",
+  "bin": {
+    "csu": "index.js"
+  },
   "scripts": {
     "start": "node index.js",
-    "dev": "node --watch index.js",
     "demo": "node index.js --demo",
-    "test": "node --test --experimental-test-isolation=none",
+    "doctor": "node index.js doctor",
+    "dev": "node --watch index.js --headless",
+    "test": "node --test",
     "check": "node scripts/check.js"
   },
   "author": "AgalarDevelopment",
-  "license": "ISC",
-  "dependencies": {
-    "blessed": "^0.1.81",
-    "dotenv": "^16.4.5",
-    "puppeteer": "^25.12.0",
-    "puppeteer-extra": "^3.3.6",
-    "puppeteer-extra-plugin-stealth": "^2.11.2"
-  },
+  "license": "GPL-3.0-only",
   "engines": {
     "node": ">=22.12.0"
   }
